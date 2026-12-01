@@ -613,3 +613,30 @@ a:active {
     transform: rotate(360deg) scale(1);
   }
 }
+/*  11 ld */
+
+/* Laukai */
+.contact .contact-form .form-label {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+/* Vertinimo skaičius  */
+.contact .contact-form .vertinimas {
+  color: #a78bfa;
+  font-weight: 700;
+}
+
+/* Rezultatų blokas */
+.formos-rezultatas {
+  margin-top: 30px;
+  padding: 20px;
+  border-left: 4px solid #7c3aed;
+  border-radius: 12px;
+  background-color: #141f26;
+}
+
+/*blokas nerodomas */
+.formos-rezultatas:empty {
+  display: none;
+}
