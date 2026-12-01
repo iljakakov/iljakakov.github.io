@@ -360,8 +360,10 @@ a:active {
   background-color: #2e1f5e;
   color: #ffffff;
 }
-/*10 LD*/
 
+
+
+/*10 LD*/
 /*1*/
 /* 1 pagrindinis puslapis*/
 @keyframes paveikslelioPlaukiojimas {
@@ -495,7 +497,7 @@ a:active {
     opacity: 0.5;
   }
 }
-/* ----- 4. Animacijos netrukdo turiniui ir funkcionalumui ----- */
+/* 4. Animacijos netrukdo */
 
 /* Dekoratyviniai elementai nereaguoja į pelę – netrukdo spausti nuorodų ir mygtukų */
 .section-title h2::before,
@@ -504,12 +506,12 @@ a:active {
   pointer-events: none;
 }
 
-/* Užvedus pelę ant pagrindinio paveikslėlio, animacija sustoja */
+/* Užvedus pelę  */
 .hero .hero-image .image-wrapper img:hover {
   animation-play-state: paused;
 }
 
-/* Jei naudotojas sistemoje išjungė animacijas – jos neberodomos */
+/* Jei naudotojas */
 @media (prefers-reduced-motion: reduce) {
   .hero .hero-image .image-wrapper img,
   .about .profile-figure .profile-photo,
@@ -519,9 +521,9 @@ a:active {
     animation: none;
   }
 }
-/* ===== PAPILDOMA UŽDUOTIS (10 LD) ===== */
+/*papild*/
 
-/* ----- 1. Animuotas gradientinis fonas „Paslaugų“ skiltyje ----- */
+/*1. Animuotas grad*/
 .services.section {
   background: linear-gradient(135deg, #101a20, #1e1040, #0b2a3d, #101a20);
   background-size: 400% 400%;
@@ -540,7 +542,7 @@ a:active {
   }
 }
 
-/* ----- 2. CSS figūros „Apie“ skiltyje ----- */
+/* 2. CSS figūros „Apie“ skiltyje*/
 .about.section {
   position: relative;
 }
@@ -551,7 +553,7 @@ a:active {
   z-index: 1;
 }
 
-/* 1 figūra: apskritimas – plaukioja įvairiomis kryptimis (Floating) */
+/* 1 figūra: apskritimas  */
 .about.section::before {
   content: "";
   position: absolute;
@@ -566,7 +568,7 @@ a:active {
   animation: apskritimasPlaukioja 8s ease-in-out infinite;
 }
 
-/* 2 figūra: trikampis – sukasi ir didėja (Rotating + Scaling) */
+/* 2 figūra: trikampis */
 .about.section::after {
   content: "";
   position: absolute;
@@ -609,29 +611,5 @@ a:active {
   }
   100% {
     transform: rotate(360deg) scale(1);
-  }
-}
-
-/* Telefone figūros mažesnės, kad netrukdytų antraštei */
-@media (max-width: 768px) {
-  .about.section::before {
-    width: 45px;
-    height: 45px;
-    left: 2%;
-  }
-
-  .about.section::after {
-    border-left-width: 25px;
-    border-right-width: 25px;
-    border-bottom-width: 43px;
-  }
-}
-
-/* Išjungtos animacijos naudotojams, kurie to pageidauja */
-@media (prefers-reduced-motion: reduce) {
-  .services.section,
-  .about.section::before,
-  .about.section::after {
-    animation: none;
   }
 }
