@@ -1,54 +1,145 @@
-// 11 ld
+// ===== 11 LD: KONTAKTŲ FORMA =====
 
 const forma = document.querySelector("#kontaktuForma");
 
 if (forma) {
 
   const mygtukas = forma.querySelector('button[type="submit"]');
+  const rezultatas = document.querySelector("#formosRezultatas");
+  const telefonas = document.querySelector("#telefonas");
 
-  // 6 kol privalomi laukai neužpildyti, mygtukas „Siųsti“ neaktyvus
-  mygtukas.disabled = true;
+  // ----- 2. TELEFONO NUMERIO FORMATAVIMAS -----
+  telefonas.addEventListener("input", function () {
+    let tekstas = telefonas.value;
+    let skaitmenys;
 
-  forma.addEventListener("input", function () {
-    mygtukas.disabled = !forma.checkValidity();
+    if (tekstas.startsWith("+370")) {
+      // „+370“ jau yra – imami tik po jo einantys skaitmenys
+      skaitmenys = tekstas.slice(4).replace(/\D/g, "");
+    } else {
+      // a. Paliekami tik skaitmenys
+      skaitmenys = tekstas.replace(/\D/g, "");
+
+      // Jei vartotojas pats rašo 3, 37, 370 – leidžiama užbaigti „+370“
+      if (skaitmenys !== "" && "370".startsWith(skaitmenys)) {
+        telefonas.value = "+" + skaitmenys;
+        return;
+      }
+      // Jei numeris įvestas su 370 arba 8 pradžioje – jie pašalinami
+      if (skaitmenys.startsWith("370")) {
+        skaitmenys = skaitmenys.slice(3);
+      } else if (skaitmenys.startsWith("8")) {
+        skaitmenys = skaitmenys.slice(1);
+      }
+    }
+
+    // b. Ilgis ribojamas iki 8 skaitmenų (6xx xxxxx)
+    skaitmenys = skaitmenys.slice(0, 8);
+
+    // c. Automatiškai pridedama „+370“ ir tarpai
+    if (skaitmenys === "") {
+      telefonas.value = tekstas.startsWith("+370") ? "+370" : "";
+    } else if (skaitmenys.length <= 3) {
+      telefonas.value = "+370 " + skaitmenys;
+    } else {
+      telefonas.value = "+370 " + skaitmenys.slice(0, 3) + " " + skaitmenys.slice(3);
+    }
   });
 
-  // slankiklio skaičius rodomas šalia klausimo
-  document.querySelector("#klausimas1").addEventListener("input", function () {
-    document.querySelector("#klausimas1Reiksme").textContent = this.value;
-  });
-  document.querySelector("#klausimas2").addEventListener("input", function () {
-    document.querySelector("#klausimas2Reiksme").textContent = this.value;
-  });
-  document.querySelector("#klausimas3").addEventListener("input", function () {
-    document.querySelector("#klausimas3Reiksme").textContent = this.value;
+  // ----- 1. VALIDACIJA -----
+
+  // Patikrina vieną lauką ir grąžina klaidos tekstą (arba "", jei klaidos nėra)
+  function klaidosTekstas(laukas) {
+    const reiksme = laukas.value.trim();
+
+    // a. Privalomas laukas negali būti tuščias
+    if (reiksme === "") {
+      return "Šis laukas privalomas.";
+    }
+    // c. Vardą ir pavardę gali sudaryti tik raidės
+    if ((laukas.id === "vardas" || laukas.id === "pavarde") && !/^\p{L}+$/u.test(reiksme)) {
+      return "Galima įvesti tik raides.";
+    }
+    // b. El. pašto formatas
+    if (laukas.id === "elPastas" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(reiksme)) {
+      return "Neteisingas el. pašto formatas (pvz., vardenis@mail.lt).";
+    }
+    // 2 užduotis: telefono numeris turi būti +370 6xx xxxxx
+    if (laukas.id === "telefonas" && !/^\+370 6\d{2} \d{5}$/.test(reiksme)) {
+      return "Įveskite numerį formatu +370 6xx xxxxx.";
+    }
+    return "";
+  }
+
+  // f. Parodo arba paslepia klaidą po lauku
+  function rodytiKlaida(laukas) {
+    const tekstas = klaidosTekstas(laukas);
+    document.querySelector("#" + laukas.id + "Klaida").textContent = tekstas;
+    laukas.classList.toggle("is-invalid", tekstas !== "");
+  }
+
+  // d. Vertinimo klausimų reikšmės turi būti nuo 1 iki 10
+  function vertinimaiTeisingi() {
+    for (let i = 1; i <= 3; i++) {
+      const reiksme = Number(document.querySelector("#klausimas" + i).value);
+      if (reiksme < 1 || reiksme > 10) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  // e. Mygtukas „Siųsti“ aktyvus tik tada, kai klaidų nėra
+  const tekstoLaukai = forma.querySelectorAll(".form-control");
+
+  function atnaujintiMygtuka() {
+    let viskasGerai = vertinimaiTeisingi();
+    tekstoLaukai.forEach(function (laukas) {
+      if (klaidosTekstas(laukas) !== "") {
+        viskasGerai = false;
+      }
+    });
+    mygtukas.disabled = !viskasGerai;
+  }
+
+  // Tikrinama realiu laiku – kiekvieną kartą, kai kas nors įvedama
+  tekstoLaukai.forEach(function (laukas) {
+    laukas.addEventListener("input", function () {
+      rodytiKlaida(laukas);
+      atnaujintiMygtuka();
+    });
   });
 
+  // Slankiklio skaičius rodomas šalia klausimo
+  for (let i = 1; i <= 3; i++) {
+    document.querySelector("#klausimas" + i).addEventListener("input", function () {
+      document.querySelector("#klausimas" + i + "Reiksme").textContent = this.value;
+      atnaujintiMygtuka();
+    });
+  }
+
+  atnaujintiMygtuka();
+
+  // ----- FORMOS PATEIKIMAS -----
   forma.addEventListener("submit", function (event) {
-
-    // a puslapis neperkraunamas
     event.preventDefault();
 
-    // b duomenys išsaugomi objekte
     const duomenys = {
-      vardas: document.querySelector("#vardas").value,
-      pavarde: document.querySelector("#pavarde").value,
-      elPastas: document.querySelector("#elPastas").value,
-      telefonas: document.querySelector("#telefonas").value,
-      adresas: document.querySelector("#adresas").value,
+      vardas: document.querySelector("#vardas").value.trim(),
+      pavarde: document.querySelector("#pavarde").value.trim(),
+      elPastas: document.querySelector("#elPastas").value.trim(),
+      telefonas: telefonas.value,
+      adresas: document.querySelector("#adresas").value.trim(),
       dizainas: document.querySelector("#klausimas1").value,
       turinys: document.querySelector("#klausimas2").value,
       rekomendacija: document.querySelector("#klausimas3").value
     };
 
-    // c objektas išvedamas konsolėje
     console.log(duomenys);
 
-    // 5 trijų klausimų vid
     const vidurkis = (Number(duomenys.dizainas) + Number(duomenys.turinys) + Number(duomenys.rekomendacija)) / 3;
 
-    // d duomenys parodomi
-    document.querySelector("#formosRezultatas").innerHTML =
+    rezultatas.innerHTML =
       "<h4>Pateikti duomenys</h4>" +
       "<p>Vardas: " + duomenys.vardas + "</p>" +
       "<p>Pavardė: " + duomenys.pavarde + "</p>" +
@@ -59,5 +150,27 @@ if (forma) {
       "<p>Turinio vertinimas: " + duomenys.turinys + "/10</p>" +
       "<p>Rekomendacija: " + duomenys.rekomendacija + "/10</p>" +
       "<p><strong>" + duomenys.vardas + " " + duomenys.pavarde + ": " + vidurkis.toFixed(1) + "</strong></p>";
+  });
+
+  // ----- 3. MYGTUKAS „IŠVALYTI“ -----
+  document.querySelector("#isvalyti").addEventListener("click", function () {
+    // b. Išvalomi visi laukai (slankikliai grįžta į 5)
+    forma.reset();
+
+    for (let i = 1; i <= 3; i++) {
+      document.querySelector("#klausimas" + i + "Reiksme").textContent = "5";
+    }
+
+    // b. Pašalinami klaidų pranešimai
+    tekstoLaukai.forEach(function (laukas) {
+      laukas.classList.remove("is-invalid");
+      document.querySelector("#" + laukas.id + "Klaida").textContent = "";
+    });
+
+    // b. Pašalinami parodyti duomenys ir vidurkis
+    rezultatas.innerHTML = "";
+
+    // c. Forma grąžinama į pradinę būseną (mygtukas vėl neaktyvus)
+    atnaujintiMygtuka();
   });
 }

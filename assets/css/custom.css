@@ -640,3 +640,20 @@ a:active {
 .formos-rezultatas:empty {
   display: none;
 }
+
+/*11 ld*/
+
+/* Laukas su klaida – raudonas rėmelis */
+.contact .contact-form .form-control.is-invalid {
+  border-color: #ff6b6b;
+}
+
+/* Klaidos tekstas po lauku */
+.contact .contact-form .invalid-feedback {
+  color: #ff6b6b;
+}
+
+/* Tarpas tarp mygtukų „Siųsti“ ir „Išvalyti“ */
+#isvalyti {
+  margin-left: 10px;
+}

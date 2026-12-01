@@ -127,32 +127,37 @@
               <h3>Parašykite mums</h3>
               <p>Užpildykite šią formą ir mes susisieksime su jumis.</p>
 
-                            <form id="kontaktuForma" class="kontaktu-forma" data-aos="fade-up" data-aos-delay="200">
+                                          <form id="kontaktuForma" class="kontaktu-forma" novalidate data-aos="fade-up" data-aos-delay="200">
                 <div class="row gy-4">
 
                   <div class="col-md-6">
                     <label for="vardas" class="form-label">Vardas</label>
                     <input type="text" id="vardas" name="vardas" class="form-control" placeholder="Vardas" required>
+                    <div class="invalid-feedback" id="vardasKlaida"></div>
                   </div>
 
                   <div class="col-md-6">
                     <label for="pavarde" class="form-label">Pavardė</label>
                     <input type="text" id="pavarde" name="pavarde" class="form-control" placeholder="Pavardė" required>
+                    <div class="invalid-feedback" id="pavardeKlaida"></div>
                   </div>
 
                   <div class="col-md-6">
                     <label for="elPastas" class="form-label">El. paštas</label>
                     <input type="email" id="elPastas" name="elPastas" class="form-control" placeholder="vardenis@mail.lt" required>
+                    <div class="invalid-feedback" id="elPastasKlaida"></div>
                   </div>
 
                   <div class="col-md-6">
                     <label for="telefonas" class="form-label">Telefono numeris</label>
-                    <input type="tel" id="telefonas" name="telefonas" class="form-control" placeholder="+370 6xx xxxxx" required>
+                    <input type="tel" id="telefonas" name="telefonas" class="form-control" placeholder="+370 6xx xxxxx" maxlength="14" required>
+                    <div class="invalid-feedback" id="telefonasKlaida"></div>
                   </div>
 
                   <div class="col-12">
                     <label for="adresas" class="form-label">Adresas</label>
                     <input type="text" id="adresas" name="adresas" class="form-control" placeholder="Gatvė, namo nr., miestas" required>
+                    <div class="invalid-feedback" id="adresasKlaida"></div>
                   </div>
 
                   <div class="col-12">
@@ -172,6 +177,7 @@
 
                   <div class="col-12 text-center">
                     <button type="submit" class="btn">Siųsti</button>
+                    <button type="button" id="isvalyti" class="btn">Išvalyti</button>
                   </div>
 
                 </div>
