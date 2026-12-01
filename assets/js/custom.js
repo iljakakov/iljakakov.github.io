@@ -1,4 +1,4 @@
-// ===== 11 LD: KONTAKTŲ FORMA =====
+//11 ld
 
 const forma = document.querySelector("#kontaktuForma");
 
@@ -17,10 +17,10 @@ if (forma) {
 
   forma.addEventListener("submit", function (event) {
 
-    // a. Puslapis neperkraunamas
+    // a puslapis 
     event.preventDefault();
 
-    // b. Duomenys išsaugomi objekte
+    // b duomenys išsaugomi 
     const duomenys = {
       vardas: document.querySelector("#vardas").value,
       pavarde: document.querySelector("#pavarde").value,
@@ -32,10 +32,10 @@ if (forma) {
       rekomendacija: document.querySelector("#klausimas3").value
     };
 
-    // c. Objektas išvedamas konsolėje
+    // c objektas konsolėje
     console.log(duomenys);
 
-    // d. Duomenys parodomi po forma
+    // d duomenys parodomi po forma
     document.querySelector("#formosRezultatas").innerHTML =
       "<h4>Pateikti duomenys</h4>" +
       "<p>Vardas: " + duomenys.vardas + "</p>" +
