@@ -46,7 +46,7 @@ if (forma) {
     }
   });
 
-  // ----- 1. VALIDACIJA -----
+  // 1 validacija 
 
   // Patikrina vieną lauką ir grąžina klaidos tekstą (arba "", jei klaidos nėra)
   function klaidosTekstas(laukas) {
@@ -152,7 +152,7 @@ if (forma) {
       "<p><strong>" + duomenys.vardas + " " + duomenys.pavarde + ": " + vidurkis.toFixed(1) + "</strong></p>";
   });
 
-  // ----- 3. MYGTUKAS „IŠVALYTI“ -----
+  // 3 mygtukas
   document.querySelector("#isvalyti").addEventListener("click", function () {
     // b. Išvalomi visi laukai (slankikliai grįžta į 5)
     forma.reset();
