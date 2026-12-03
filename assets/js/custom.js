@@ -188,10 +188,19 @@ const igudziai = [
   { pavadinimas: "Neuroniniai tinklai", busena: "Planuojama", xp: 20 }
 ];
 
+const busenos = ["Planuojama", "Mokomasi", "Atlikta"];
 const kanbanas = document.querySelector("#kanbanas");
 
-if (kanbanas) {
-  const busenos = ["Planuojama", "Mokomasi", "Atlikta"];
+// Lygis ir rangas pagal XP
+function gautiLygi(xp) {
+  if (xp >= 300) return { lygis: 4, rangas: "Profesionalas" };
+  if (xp >= 150) return { lygis: 3, rangas: "Specialistas" };
+  if (xp >= 50) return { lygis: 2, rangas: "Praktikantas" };
+  return { lygis: 1, rangas: "Pradedantysis" };
+}
+
+function piestiLenta() {
+  kanbanas.innerHTML = "";
 
   // Kiekvienai būsenai – stulpelis
   busenos.forEach(function (busena) {
@@ -214,12 +223,47 @@ if (kanbanas) {
         const xp = document.createElement("span");
         xp.textContent = igudis.xp + " XP";
 
+        // Būsenos keitimas
+        const pasirinkimas = document.createElement("select");
+        busenos.forEach(function (b) {
+          const variantas = document.createElement("option");
+          variantas.value = b;
+          variantas.textContent = b;
+          if (b === igudis.busena) variantas.selected = true;
+          pasirinkimas.appendChild(variantas);
+        });
+
+        pasirinkimas.addEventListener("change", function () {
+          igudis.busena = pasirinkimas.value;
+          piestiLenta();
+        });
+
         kortele.appendChild(pavadinimas);
         kortele.appendChild(xp);
+        kortele.appendChild(pasirinkimas);
         stulpelis.appendChild(kortele);
       }
     });
 
     kanbanas.appendChild(stulpelis);
   });
+
+  // XP skaičiuojami tik „Atlikta“ įgūdžiams
+  let bendrasXp = 0;
+  igudziai.forEach(function (igudis) {
+    if (igudis.busena === "Atlikta") bendrasXp += igudis.xp;
+  });
+
+  const lygis = gautiLygi(bendrasXp);
+  document.querySelector("#xpInfo").innerHTML =
+    "Bendras XP: <strong>" + bendrasXp + "</strong> | " +
+    "Lygis: <strong>" + lygis.lygis + "</strong> | " +
+    "Rangas: <strong>" + lygis.rangas + "</strong>";
+}
+
+if (kanbanas) {
+  const info = document.createElement("div");
+  info.id = "xpInfo";
+  kanbanas.before(info);
+  piestiLenta();
 }

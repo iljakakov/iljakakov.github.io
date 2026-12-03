@@ -687,8 +687,10 @@ a:active {
 
 .kanban-kortele {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
   padding: 15px;
   margin-bottom: 12px;
   border-radius: 10px;
@@ -704,4 +706,29 @@ a:active {
 .kanban-kortele span {
   font-weight: 700;
   color: #a78bfa;
+}
+
+/* Būsenos pasirinkimas */
+.kanban-kortele select {
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #7c3aed;
+  background-color: #141f26;
+  color: #ffffff;
+}
+
+/* Bendras XP, lygis ir rangas */
+#xpInfo {
+  margin-bottom: 25px;
+  padding: 15px 20px;
+  border-radius: 12px;
+  background-color: #141f26;
+  border-left: 4px solid #7c3aed;
+  text-align: center;
+  font-size: 18px;
+}
+
+#xpInfo strong {
+  color: #4fc3f7;
 }
