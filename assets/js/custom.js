@@ -191,18 +191,108 @@ const igudziai = [
 const busenos = ["Planuojama", "Mokomasi", "Atlikta"];
 const kanbanas = document.querySelector("#kanbanas");
 
-// Lygis ir rangas pagal XP
+// XP tik iš „Atlikta“ įgūdžių
+function skaiciuotiXp() {
+  let suma = 0;
+  igudziai.forEach(function (igudis) {
+    if (igudis.busena === "Atlikta") suma += igudis.xp;
+  });
+  return suma;
+}
+
+// Lygis, rangas ir lygio ribos
 function gautiLygi(xp) {
-  if (xp >= 300) return { lygis: 4, rangas: "Profesionalas" };
-  if (xp >= 150) return { lygis: 3, rangas: "Specialistas" };
-  if (xp >= 50) return { lygis: 2, rangas: "Praktikantas" };
-  return { lygis: 1, rangas: "Pradedantysis" };
+  if (xp >= 300) return { lygis: 4, rangas: "Profesionalas", nuo: 300, iki: 300 };
+  if (xp >= 150) return { lygis: 3, rangas: "Specialistas", nuo: 150, iki: 300 };
+  if (xp >= 50) return { lygis: 2, rangas: "Praktikantas", nuo: 50, iki: 150 };
+  return { lygis: 1, rangas: "Pradedantysis", nuo: 0, iki: 50 };
+}
+
+function atnaujintiInformacija(xp, lygis) {
+  document.querySelector("#xpInfo").innerHTML =
+    "Bendras XP: <strong>" + xp + "</strong> | " +
+    "Lygis: <strong>" + lygis.lygis + "</strong> | " +
+    "Rangas: <strong>" + lygis.rangas + "</strong>";
+}
+
+// Progresas iki kito lygio
+function atnaujintiProgresa(xp, lygis) {
+  let procentai;
+  let tekstas;
+
+  if (lygis.lygis === 4) {
+    procentai = 100;
+    tekstas = "Pasiektas maksimalus lygis!";
+  } else {
+    procentai = Math.round((xp - lygis.nuo) / (lygis.iki - lygis.nuo) * 100);
+    tekstas = procentai + "% iki " + (lygis.lygis + 1) + " lygio (" + xp + " / " + lygis.iki + " XP)";
+  }
+
+  document.querySelector("#xpJuosta").style.width = procentai + "%";
+  document.querySelector("#xpProgresas").textContent = tekstas;
+}
+
+function atnaujintiStatistika() {
+  const viso = igudziai.length;
+  let atlikta = 0;
+  igudziai.forEach(function (igudis) {
+    if (igudis.busena === "Atlikta") atlikta++;
+  });
+  const procentai = Math.round(atlikta / viso * 100);
+
+  document.querySelector("#statistika").textContent =
+    "Iš viso įgūdžių: " + viso + " | Atlikta: " + atlikta + " | Atlikta procentais: " + procentai + "%";
+}
+
+// Ikonėlė pagal lygį
+function atnaujintiIkonele(lygis) {
+  const ikonele = document.querySelector("#ikonele");
+  if (lygis.lygis === 4) {
+    ikonele.src = "assets/img/avatar4.svg";
+  } else if (lygis.lygis === 3) {
+    ikonele.src = "assets/img/avatar3.svg";
+  } else if (lygis.lygis === 2) {
+    ikonele.src = "assets/img/avatar2.svg";
+  } else {
+    ikonele.src = "assets/img/avatar1.svg";
+  }
+  ikonele.alt = "Vartotojo ikonėlė – " + lygis.rangas;
+}
+
+function sukurtiKortele(igudis) {
+  const kortele = document.createElement("div");
+  kortele.className = "kanban-kortele";
+
+  const pavadinimas = document.createElement("h4");
+  pavadinimas.textContent = igudis.pavadinimas;
+
+  const xp = document.createElement("span");
+  xp.textContent = igudis.xp + " XP";
+
+  // Būsenos keitimas
+  const pasirinkimas = document.createElement("select");
+  busenos.forEach(function (b) {
+    const variantas = document.createElement("option");
+    variantas.value = b;
+    variantas.textContent = b;
+    if (b === igudis.busena) variantas.selected = true;
+    pasirinkimas.appendChild(variantas);
+  });
+
+  pasirinkimas.addEventListener("change", function () {
+    igudis.busena = pasirinkimas.value;
+    atnaujintiModuli();
+  });
+
+  kortele.appendChild(pavadinimas);
+  kortele.appendChild(xp);
+  kortele.appendChild(pasirinkimas);
+  return kortele;
 }
 
 function piestiLenta() {
   kanbanas.innerHTML = "";
 
-  // Kiekvienai būsenai – stulpelis
   busenos.forEach(function (busena) {
     const stulpelis = document.createElement("div");
     stulpelis.className = "kanban-stulpelis";
@@ -211,59 +301,28 @@ function piestiLenta() {
     antraste.textContent = busena;
     stulpelis.appendChild(antraste);
 
-    // Įgūdžių kortelės
     igudziai.forEach(function (igudis) {
       if (igudis.busena === busena) {
-        const kortele = document.createElement("div");
-        kortele.className = "kanban-kortele";
-
-        const pavadinimas = document.createElement("h4");
-        pavadinimas.textContent = igudis.pavadinimas;
-
-        const xp = document.createElement("span");
-        xp.textContent = igudis.xp + " XP";
-
-        // Būsenos keitimas
-        const pasirinkimas = document.createElement("select");
-        busenos.forEach(function (b) {
-          const variantas = document.createElement("option");
-          variantas.value = b;
-          variantas.textContent = b;
-          if (b === igudis.busena) variantas.selected = true;
-          pasirinkimas.appendChild(variantas);
-        });
-
-        pasirinkimas.addEventListener("change", function () {
-          igudis.busena = pasirinkimas.value;
-          piestiLenta();
-        });
-
-        kortele.appendChild(pavadinimas);
-        kortele.appendChild(xp);
-        kortele.appendChild(pasirinkimas);
-        stulpelis.appendChild(kortele);
+        stulpelis.appendChild(sukurtiKortele(igudis));
       }
     });
 
     kanbanas.appendChild(stulpelis);
   });
+}
 
-  // XP skaičiuojami tik „Atlikta“ įgūdžiams
-  let bendrasXp = 0;
-  igudziai.forEach(function (igudis) {
-    if (igudis.busena === "Atlikta") bendrasXp += igudis.xp;
-  });
+// Viską atnaujina po kiekvieno pakeitimo
+function atnaujintiModuli() {
+  const xp = skaiciuotiXp();
+  const lygis = gautiLygi(xp);
 
-  const lygis = gautiLygi(bendrasXp);
-  document.querySelector("#xpInfo").innerHTML =
-    "Bendras XP: <strong>" + bendrasXp + "</strong> | " +
-    "Lygis: <strong>" + lygis.lygis + "</strong> | " +
-    "Rangas: <strong>" + lygis.rangas + "</strong>";
+  piestiLenta();
+  atnaujintiInformacija(xp, lygis);
+  atnaujintiProgresa(xp, lygis);
+  atnaujintiStatistika();
+  atnaujintiIkonele(lygis);
 }
 
 if (kanbanas) {
-  const info = document.createElement("div");
-  info.id = "xpInfo";
-  kanbanas.before(info);
-  piestiLenta();
+  atnaujintiModuli();
 }

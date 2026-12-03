@@ -718,17 +718,65 @@ a:active {
   color: #ffffff;
 }
 
-/* Bendras XP, lygis ir rangas */
-#xpInfo {
-  margin-bottom: 25px;
-  padding: 15px 20px;
-  border-radius: 12px;
+/* Viršutinė panelė: ikonėlė, XP, progresas, statistika */
+.modulio-panele {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 30px;
+  padding: 20px 25px;
+  border-radius: 15px;
   background-color: #141f26;
   border-left: 4px solid #7c3aed;
-  text-align: center;
+}
+
+.modulio-panele img {
+  flex-shrink: 0;
+}
+
+.modulio-info {
+  flex: 1;
+}
+
+.modulio-info p {
+  margin: 0 0 8px;
+}
+
+#xpInfo {
   font-size: 18px;
 }
 
 #xpInfo strong {
   color: #4fc3f7;
+}
+
+/* Progreso juosta */
+.xp-juosta {
+  height: 14px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  background-color: #1e2a38;
+  overflow: hidden;
+}
+
+#xpJuosta {
+  height: 100%;
+  width: 0;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #7c3aed, #4fc3f7);
+  transition: width 0.5s ease;
+}
+
+#xpProgresas,
+#statistika {
+  font-size: 15px;
+  color: #c4d3da;
+}
+
+/* Telefone – ikonėlė virš teksto */
+@media (max-width: 768px) {
+  .modulio-panele {
+    flex-direction: column;
+    text-align: center;
+  }
 }
