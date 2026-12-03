@@ -657,3 +657,51 @@ a:active {
 #isvalyti {
   margin-left: 10px;
 }
+
+/* 12 ld */
+/* Skill Kanban */
+#kanbanas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* Telefone – vienas stulpelis */
+@media (max-width: 768px) {
+  #kanbanas {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kanban-stulpelis {
+  padding: 20px;
+  border-radius: 15px;
+  background-color: #141f26;
+  border-top: 4px solid #7c3aed;
+}
+
+.kanban-stulpelis h3 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.kanban-kortele {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  background-color: #1e2a38;
+  border-left: 4px solid #4fc3f7;
+}
+
+.kanban-kortele h4 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.kanban-kortele span {
+  font-weight: 700;
+  color: #a78bfa;
+}

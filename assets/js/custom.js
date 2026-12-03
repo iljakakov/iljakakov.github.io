@@ -174,3 +174,52 @@ if (forma) {
     atnaujintiMygtuka();
   });
 }
+
+// 12 ld
+// Įgūdžių progreso lenta (Skill Kanban)
+const igudziai = [
+  { pavadinimas: "Python", busena: "Atlikta", xp: 80 },
+  { pavadinimas: "HTML", busena: "Atlikta", xp: 60 },
+  { pavadinimas: "CSS", busena: "Atlikta", xp: 50 },
+  { pavadinimas: "MATLAB", busena: "Mokomasi", xp: 55 },
+  { pavadinimas: "JavaScript", busena: "Mokomasi", xp: 45 },
+  { pavadinimas: "Git ir GitHub", busena: "Mokomasi", xp: 40 },
+  { pavadinimas: "Mašininis mokymasis", busena: "Planuojama", xp: 30 },
+  { pavadinimas: "Neuroniniai tinklai", busena: "Planuojama", xp: 20 }
+];
+
+const kanbanas = document.querySelector("#kanbanas");
+
+if (kanbanas) {
+  const busenos = ["Planuojama", "Mokomasi", "Atlikta"];
+
+  // Kiekvienai būsenai – stulpelis
+  busenos.forEach(function (busena) {
+    const stulpelis = document.createElement("div");
+    stulpelis.className = "kanban-stulpelis";
+
+    const antraste = document.createElement("h3");
+    antraste.textContent = busena;
+    stulpelis.appendChild(antraste);
+
+    // Įgūdžių kortelės
+    igudziai.forEach(function (igudis) {
+      if (igudis.busena === busena) {
+        const kortele = document.createElement("div");
+        kortele.className = "kanban-kortele";
+
+        const pavadinimas = document.createElement("h4");
+        pavadinimas.textContent = igudis.pavadinimas;
+
+        const xp = document.createElement("span");
+        xp.textContent = igudis.xp + " XP";
+
+        kortele.appendChild(pavadinimas);
+        kortele.appendChild(xp);
+        stulpelis.appendChild(kortele);
+      }
+    });
+
+    kanbanas.appendChild(stulpelis);
+  });
+}
