@@ -780,3 +780,63 @@ a:active {
     text-align: center;
   }
 }
+/* Pasiekimai */
+.pasiekimai {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+@media (max-width: 768px) {
+  .pasiekimai {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Neatrakintas – pilkas ir permatomas */
+.pasiekimas {
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  background-color: #141f26;
+  border: 2px dashed #5c6f8f;
+  opacity: 0.5;
+  filter: grayscale(1);
+  transition: all 0.4s ease;
+}
+
+.pasiekimas i {
+  font-size: 36px;
+  color: #8a9bb0;
+}
+
+.pasiekimas h4 {
+  margin: 10px 0 5px;
+  font-size: 17px;
+}
+
+.pasiekimas p {
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.pasiekimas span {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #8a9bb0;
+}
+
+/* Atrakintas – ryškus, auksinis */
+.pasiekimas.atrakintas {
+  opacity: 1;
+  filter: none;
+  border: 2px solid #ffcb47;
+  box-shadow: 0 0 20px rgba(255, 203, 71, 0.35);
+}
+
+.pasiekimas.atrakintas i,
+.pasiekimas.atrakintas span {
+  color: #ffcb47;
+}

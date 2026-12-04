@@ -191,6 +191,38 @@ const igudziai = [
 const busenos = ["Planuojama", "Mokomasi", "Atlikta"];
 const kanbanas = document.querySelector("#kanbanas");
 
+// Pasiekimai
+const pasiekimai = [
+  { pavadinimas: "Įgūdžių atradėjas", aprasymas: "Atlikite bent 1 įgūdį", salyga: function (atlikta, lygis) { return atlikta >= 1; } },
+  { pavadinimas: "Įgūdžių meistras", aprasymas: "Atlikite bent 4 įgūdžius", salyga: function (atlikta, lygis) { return atlikta >= 4; } },
+  { pavadinimas: "Įgūdžių ekspertas", aprasymas: "Pasiekite 4 lygį", salyga: function (atlikta, lygis) { return lygis.lygis === 4; } }
+];
+
+// Local Storage: išsaugojimas
+function issaugotiBusenas() {
+  const duomenys = {};
+  igudziai.forEach(function (igudis) {
+    duomenys[igudis.pavadinimas] = igudis.busena;
+  });
+  try {
+    localStorage.setItem("igudziuBusenos", JSON.stringify(duomenys));
+  } catch (klaida) {}
+}
+
+// Local Storage: atkūrimas (jei nieko nėra – lieka pradinės būsenos)
+function ikeltiBusenas() {
+  try {
+    const duomenys = JSON.parse(localStorage.getItem("igudziuBusenos"));
+    if (duomenys) {
+      igudziai.forEach(function (igudis) {
+        if (busenos.includes(duomenys[igudis.pavadinimas])) {
+          igudis.busena = duomenys[igudis.pavadinimas];
+        }
+      });
+    }
+  } catch (klaida) {}
+}
+
 // XP tik iš „Atlikta“ įgūdžių
 function skaiciuotiXp() {
   let suma = 0;
@@ -198,6 +230,14 @@ function skaiciuotiXp() {
     if (igudis.busena === "Atlikta") suma += igudis.xp;
   });
   return suma;
+}
+
+function skaiciuotiAtliktus() {
+  let kiekis = 0;
+  igudziai.forEach(function (igudis) {
+    if (igudis.busena === "Atlikta") kiekis++;
+  });
+  return kiekis;
 }
 
 // Lygis, rangas ir lygio ribos
@@ -232,12 +272,8 @@ function atnaujintiProgresa(xp, lygis) {
   document.querySelector("#xpProgresas").textContent = tekstas;
 }
 
-function atnaujintiStatistika() {
+function atnaujintiStatistika(atlikta) {
   const viso = igudziai.length;
-  let atlikta = 0;
-  igudziai.forEach(function (igudis) {
-    if (igudis.busena === "Atlikta") atlikta++;
-  });
   const procentai = Math.round(atlikta / viso * 100);
 
   document.querySelector("#statistika").textContent =
@@ -257,6 +293,37 @@ function atnaujintiIkonele(lygis) {
     ikonele.src = "assets/img/avatar1.svg";
   }
   ikonele.alt = "Vartotojo ikonėlė – " + lygis.rangas;
+}
+
+// Pasiekimų kortelės
+function atnaujintiPasiekimus(atlikta, lygis) {
+  const blokas = document.querySelector("#pasiekimai");
+  blokas.innerHTML = "";
+
+  pasiekimai.forEach(function (pasiekimas) {
+    const atrakintas = pasiekimas.salyga(atlikta, lygis);
+
+    const kortele = document.createElement("div");
+    kortele.className = atrakintas ? "pasiekimas atrakintas" : "pasiekimas";
+
+    const ikona = document.createElement("i");
+    ikona.className = atrakintas ? "bi bi-trophy-fill" : "bi bi-lock-fill";
+
+    const pavadinimas = document.createElement("h4");
+    pavadinimas.textContent = pasiekimas.pavadinimas;
+
+    const aprasymas = document.createElement("p");
+    aprasymas.textContent = pasiekimas.aprasymas;
+
+    const busena = document.createElement("span");
+    busena.textContent = atrakintas ? "Atrakinta" : "Neatrakinta";
+
+    kortele.appendChild(ikona);
+    kortele.appendChild(pavadinimas);
+    kortele.appendChild(aprasymas);
+    kortele.appendChild(busena);
+    blokas.appendChild(kortele);
+  });
 }
 
 function sukurtiKortele(igudis) {
@@ -281,6 +348,7 @@ function sukurtiKortele(igudis) {
 
   pasirinkimas.addEventListener("change", function () {
     igudis.busena = pasirinkimas.value;
+    issaugotiBusenas();
     atnaujintiModuli();
   });
 
@@ -314,15 +382,18 @@ function piestiLenta() {
 // Viską atnaujina po kiekvieno pakeitimo
 function atnaujintiModuli() {
   const xp = skaiciuotiXp();
+  const atlikta = skaiciuotiAtliktus();
   const lygis = gautiLygi(xp);
 
   piestiLenta();
   atnaujintiInformacija(xp, lygis);
   atnaujintiProgresa(xp, lygis);
-  atnaujintiStatistika();
+  atnaujintiStatistika(atlikta);
   atnaujintiIkonele(lygis);
+  atnaujintiPasiekimus(atlikta, lygis);
 }
 
 if (kanbanas) {
+  ikeltiBusenas();
   atnaujintiModuli();
 }
